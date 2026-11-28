@@ -1,9 +1,12 @@
 import * as ENGINE from './engine';
 import TestScene from "./custom/TestScene";
 import gsap from 'gsap';
+import PymManager from './custom/PymManager';
+
 
 const appElement = document.querySelector('#app');
 const testScene = new TestScene(appElement);
+PymManager.getInstance('milk-carton');
 
 let dragging = false;
 let offset = 0;
@@ -87,6 +90,9 @@ markers.map((item, index) => ({ ...item, id: `maker${index}` })).forEach(item =>
 });
 
 function movePointerImage(duration = 1){
+    if (!didDrag) {
+        document.querySelector("#pointerImage").style.opacity = '1';   
+    }
     const pos = {x: testScene.testCon.rotation};
     const part1 = testScene.testCon.rotation + 50;
     const part2 = testScene.testCon.rotation;
@@ -117,8 +123,7 @@ function movePointerImage(duration = 1){
     })
 }
 
-movePointerImage(.000001);
-
+// movePointerImage(.000001);
 
 const observer = new IntersectionObserver(
     (entries, obs) => {
@@ -137,6 +142,10 @@ const observer = new IntersectionObserver(
 );
 
 
-observer.observe(document.querySelector("#pointerImage img"));
+// observer.observe(document.querySelector("#pointerImage img"));
 
-
+PymManager.getInstance().pymOnIncomingMessage((message)=>{
+    if (message === "rotate"){
+        movePointerImage();
+    }
+});

@@ -53,7 +53,9 @@ export default class TestController extends ENGINE.BaseController{
                     item.el.classList.remove('pulse');
                 }
             }
-            item.el.setAttribute('style', `left: ${x}px; top: ${y}px;`);
+            // item.el.setAttribute('style', `left: ${x}px; top: ${y}px;`);
+            item.el.style.left = `${x}px`;
+            item.el.style.top = `${y}px`;
             // console.log(item.id, jstrig.angle({ x: worldPosition.x, y: worldPosition.z }, { x: 0, y: 0 }))
         });
         
