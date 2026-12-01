@@ -10,11 +10,11 @@ export default class TestController extends ENGINE.BaseController{
     init () {
         this.markers = [];
         const mat = ENGINE.basicColorMaterial('cc0000');
-        const box = this.environment.createBox({ type: ENGINE.ShapeTypes.BOX, position: {x: 0, y: 0, z: -5}, size: { x: 2, y: 2, z: 2 }, material: mat });
+        // const box = this.environment.createBox({ type: ENGINE.ShapeTypes.BOX, position: {x: 0, y: 0, z: -5}, size: { x: 2, y: 2, z: 2 }, material: mat });
 
-        this.model = new ENGINE.CustomMeshController({ environment: this.environment }, 'https://love2create.github.io/resources/MilkCarton_3js.glb');
+        this.model = new ENGINE.CustomMeshController({ environment: this.environment }, `${ENGINE.resorcesRoot}MilkCarton.glb`);
 
-        this.rotation = -60;
+        this.rotation = 250;
 
     }
 
@@ -41,6 +41,7 @@ export default class TestController extends ENGINE.BaseController{
             const elCLasses = [...item.el.classList];
             if (Math.abs(angle) < 45) {
                 item.el.classList.add('show-content');
+                item.el.classList.add('pulse');
                 if (elCLasses.includes('hide-content')) {
                     item.el.classList.remove('hide-content');
                 }
@@ -49,9 +50,12 @@ export default class TestController extends ENGINE.BaseController{
                 item.el.classList.add('hide-content');
                 if (elCLasses.includes('show-content')) {
                     item.el.classList.remove('show-content');
+                    item.el.classList.remove('pulse');
                 }
             }
-            item.el.setAttribute('style', `left: ${x}px; top: ${y}px;`);
+            // item.el.setAttribute('style', `left: ${x}px; top: ${y}px;`);
+            item.el.style.left = `${x}px`;
+            item.el.style.top = `${y}px`;
             // console.log(item.id, jstrig.angle({ x: worldPosition.x, y: worldPosition.z }, { x: 0, y: 0 }))
         });
         
@@ -67,24 +71,36 @@ export default class TestController extends ENGINE.BaseController{
         marker.mesh.position.x = x;
         marker.mesh.position.y = y;
         marker.mesh.position.z = z;
-        marker.mesh.scale.x = 0;
-        marker.mesh.scale.y = 0;
-        marker.mesh.scale.z = 0;
+        const scaleOfMarker = 0;
+        marker.mesh.scale.x = scaleOfMarker;
+        marker.mesh.scale.y = scaleOfMarker;
+        marker.mesh.scale.z = scaleOfMarker;
 
         const el = document.createElement('div');
         el.setAttribute('class', 'marker');
         el.setAttribute('id', id);
 
         const btn = document.createElement('button');
+        btn.setAttribute('aria-label', 'hot-spot-open');
         btn.innerHTML = '+';
         el.append(btn);
         btn.addEventListener('click', (e) => {
             // console.log([...e.target.classList]);
             if ([...e.target.classList].includes('active')) {
                 e.target.classList.remove('active');
+                btn.setAttribute('aria-label', 'hot-spot-open');
             }
             else {
                 e.target.classList.add('active');
+                btn.setAttribute('aria-label', 'hot-spot-close');
+            }
+        });
+
+        btn.addEventListener('focus', (e) => {
+            if (e.target.matches(':focus-visible')) {
+                const targetId = e.target.parentNode.id;
+                const targetAngle = [-19, -19, 72, 265].find((item, index) => targetId === `maker${index}`);
+                this.rotation = targetAngle;
             }
         });
 

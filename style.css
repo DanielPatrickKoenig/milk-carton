@@ -1,3 +1,10 @@
+html {
+  font-size: 2.88889vw;
+}
+
+body {
+  font-family: antique-olive,sans-serif;
+}
 #app, #overlay, #app canvas{
   width: 100vw;
   height: 100vh;
@@ -6,66 +13,125 @@
   left: 0;
   bottom: 0;
   right: 0;
+  touch-action: pan-y;
 }
 
 #overlay {
-  pointer-events: none;
+  /* pointer-events: none; */
+  width: 0;
+  height: 0;
 }
-#app canvas{
+
+/* #app canvas{
   
-}
+} */
+
 .marker {
   position: absolute;
-  pointer-events: none;
+  /* pointer-events: none; */
   -webkit-user-select: none;      
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+  width: 0;
 }
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
 .marker button {
-  width: 20px;
-  height: 20px;
+  width: 2.86rem;
+  height: 2.86rem;
   transform: translate(-50%, -50%);
   position: absolute;
   z-index: 1;
   top: 0;
   left: 0;
-  width: 24px;
-  height: 24px;
   border-radius: 50%;
   padding: 0;
   margin: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: orange;
-  border-color: blue;
+  background-color: red;
+  border: 0.29rem solid white;
+  /* border-color: white; */
   color: #ffffff;
+  font-size: 2.86rem;
+  font-family:  antique-olive,sans-serif;
+  font-weight: 800;
+  box-shadow: 0 0 0.21rem 0.21rem rgba(0, 0, 0, .2);
+  transition: transform .45s;
+}
+
+.marker button.active {
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+
+.marker.pulse button::before {
+  content:"";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 100%;
+  height: 100%;
+  border: 0.14rem solid blue;
+  border-radius: 50%;
+  display: block;
+  animation-name: pulse;
+  animation-duration: 1s;
+  animation-iteration-count: 4;
+  opacity: 0;
 }
 
 .marker .marker-conent {
-  /* display: none; */
+  pointer-events: none;
+  display: none;
   text-align: center;
   transform: translateX(-50%);
 }
 
 .marker .marker-conent {
+  /* display: block; */
+  padding: 1.14rem 0.57rem 0.57rem;
+  background-color: rgba(255, 255, 255, 1);
+  border: 0px solid #666666;
+  border-radius: 0.57rem;
+  min-width: 7.14rem;
+  box-shadow: 0.14rem 0.14rem 0.43rem 0.43rem rgba(0, 0, 0, 0.2);
+}
+
+.marker button.active + .marker-conent {
   display: block;
-  padding: 16px 8px 8px;
-  background-color: rgba(255, 255, 255, .8);
-  border: 1px solid #666666;
 }
 
 .marker .marker-conent h2 {
   margin: 0;
-  padding: 0 0 8px;
-  font-size: 16px;
+  padding: 0 0 0.57rem;
+  font-family: "antique-olive-nord", sans-serif;
+  font-weight: 800;
+  font-size: 1.21rem;
+  color: rgb(49, 125, 94);
+  text-align: left;
 }
 
 .marker .marker-conent p {
   margin: 0;
   padding: 0;
-  font-size: 12px;
+  font-family: "antique-olive-compact", sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  color: rgb(54, 56, 54);
+  text-align: left;
 }
 
 @keyframes show {
@@ -93,6 +159,7 @@
   animation-duration: .25s;
   animation-iteration-count: 1;
   opacity: 0;
+  pointer-events: none;
 }
 
 .marker.show-content {
@@ -100,4 +167,68 @@
   animation-duration: .25s;
   animation-iteration-count: 1;
   opacity: 1;
+}
+
+.marker#maker0 {
+
+}
+
+.marker#maker0 .marker-conent {
+  margin-top: 1.71rem;
+  padding: 0.57rem;
+  min-width: 8.57rem;
+}
+
+.marker#maker0 button {
+
+}
+
+.marker#maker1 {
+
+}
+
+.marker#maker1 .marker-conent {
+    margin-top: 1.71rem;
+    padding: 0.57rem;
+    min-width: 8.57rem;
+}
+
+.marker#maker1 button {}
+
+.marker#maker2 {
+
+}
+
+.marker#maker2 .marker-conent {
+    margin-top: 1.71rem;
+    padding: 0.57rem;
+    min-width: 8.57rem;
+}
+
+.marker#maker2 button {}
+
+.marker#maker3 {
+
+}
+
+.marker#maker3 .marker-conent {
+    margin-top: 1.71rem;
+    padding: 0.57rem;
+    min-width: 8.57rem;
+}
+
+#pointerImage img {
+  width: 10vw;
+  min-width: 7.14rem;
+  /* opacity: 1; */
+  transform: translate(-50%, -50%);
+}
+
+#pointerImage{
+  position: absolute;
+  left: 50vw;
+  top: 87.75vh;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
